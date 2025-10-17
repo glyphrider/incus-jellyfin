@@ -7,8 +7,8 @@ incus delete jellyfin
 
 incus launch images:debian/12 jellyfin
 
+incus exec jellyfin -- apt-get update
 incus exec jellyfin -- apt-get -y install curl gnupg # software-properties-common
-# incus exec jellyfin -- add-apt-repository universe
 
 rm jellyfin.gpg
 curl -fsSL 'https://repo.jellyfin.org/jellyfin_team.gpg.key' | gpg --dearmor -o jellyfin.gpg
@@ -18,7 +18,6 @@ incus file push ./jellyfin.sources jellyfin/etc/apt/sources.list.d/jellyfin.sour
 
 incus exec jellyfin -- apt-get update
 incus exec jellyfin -- apt-get -y install jellyfin
-
 incus exec jellyfin -- apt-get -y install nginx
 
 incus file push ./jellyfin.conf jellyfin/etc/nginx/conf.d/jellyfin.conf -pv
@@ -34,3 +33,10 @@ incus file delete jellyfin/etc/nginx/sites-enabled/default -v
 incus exec jellyfin -- systemctl restart nginx
 
 incus config set jellyfin boot.autostart=true
+
+# incus profile create bridged
+# incus profile device add bridged eth0 nic nictype=bridged parent=br0
+incus profile add jellyfin bridged
+incus config device override jellyfin eth0 hwaddr='00:16:3E:91:31:07'
+incus restart jellyfin
+
