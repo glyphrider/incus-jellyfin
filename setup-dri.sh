@@ -2,7 +2,7 @@
 
 set -x
 
-CONTAINER_NAME=jellyfin-trixie
+source ./jellyfin.name
 
 HOST_VIDEO=$(grep video /etc/group | cut -d: -f3)
 HOST_RENDER=$(grep render /etc/group | cut -d: -f3)

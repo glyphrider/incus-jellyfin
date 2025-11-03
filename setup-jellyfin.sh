@@ -2,7 +2,7 @@
 
 set -x
 
-CONTAINER_NAME=jellyfin-trixie
+source ./jellyfin.name
 
 incus stop $CONTAINER_NAME
 incus delete $CONTAINER_NAME
