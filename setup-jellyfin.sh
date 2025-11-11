@@ -36,9 +36,9 @@ incus exec $CONTAINER_NAME -- systemctl restart nginx
 
 incus config set $CONTAINER_NAME boot.autostart=true
 
-# incus profile create bridged
-# incus profile device add bridged eth0 nic nictype=bridged parent=br0
-incus profile add $CONTAINER_NAME bridged
+# incus profile create marisol
+# incus profile device add marisol eth0 nic nictype=bridged parent=marisol0
+incus profile add $CONTAINER_NAME marisol
 incus config device override $CONTAINER_NAME eth0 hwaddr='00:16:3E:91:31:07'
 incus restart $CONTAINER_NAME
 
